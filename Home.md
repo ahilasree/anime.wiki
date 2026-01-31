@@ -1,2 +1,199 @@
 Welcome to the anime wiki!
 glc_eyJvIjoiMTY1NjI1MyIsIm4iOiJzdGFjay0xNTEyMDAwLWludGVncmF0aW9uLW1pbmljdWJlLXRva2VuLW1pbmljdWJlLXRva2VuIiwiayI6IllYMDA5VVhySDhaV2h6MTBaMjQ2dng5ciIsIm0iOnsiciI6InByb2QtdXMtZWFzdC0zIn19
+
+
+cluster:
+  name: minikube
+destinations:
+  - name: grafana-cloud-metrics
+    type: prometheus
+    url: https://prometheus-prod-66-prod-us-east-3.grafana.net./api/prom/push
+    auth:
+      type: basic
+      username: "2948233"
+      password: glc_eyJvIjoiMTY1NjI1MyIsIm4iOiJzdGFjay0xNTEyMDAwLWludGVncmF0aW9uLW1pbmljdWJlLXRva2VuLW1pbmljdWJlLXRva2VuIiwiayI6IllYMDA5VVhySDhaV2h6MTBaMjQ2dng5ciIsIm0iOnsiciI6InByb2QtdXMtZWFzdC0zIn19
+  - name: grafana-cloud-logs
+    type: loki
+    url: https://logs-prod-042.grafana.net./loki/api/v1/push
+    auth:
+      type: basic
+      username: "1469790"
+      password: glc_eyJvIjoiMTY1NjI1MyIsIm4iOiJzdGFjay0xNTEyMDAwLWludGVncmF0aW9uLW1pbmljdWJlLXRva2VuLW1pbmljdWJlLXRva2VuIiwiayI6IllYMDA5VVhySDhaV2h6MTBaMjQ2dng5ciIsIm0iOnsiciI6InByb2QtdXMtZWFzdC0zIn19
+  - name: gc-otlp-endpoint
+    type: otlp
+    url: https://otlp-gateway-prod-us-east-3.grafana.net./otlp
+    protocol: http
+    auth:
+      type: basic
+      username: "1512000"
+      password: glc_eyJvIjoiMTY1NjI1MyIsIm4iOiJzdGFjay0xNTEyMDAwLWludGVncmF0aW9uLW1pbmljdWJlLXRva2VuLW1pbmljdWJlLXRva2VuIiwiayI6IllYMDA5VVhySDhaV2h6MTBaMjQ2dng5ciIsIm0iOnsiciI6InByb2QtdXMtZWFzdC0zIn19
+    metrics:
+      enabled: true
+    logs:
+      enabled: true
+    traces:
+      enabled: true
+clusterMetrics:
+  enabled: true
+  opencost:
+    enabled: true
+    metricsSource: grafana-cloud-metrics
+    opencost:
+      exporter:
+        defaultClusterId: minikube
+      prometheus:
+        existingSecretName: grafana-cloud-metrics-grafana-k8s-monitoring
+        external:
+          url: https://prometheus-prod-66-prod-us-east-3.grafana.net./api/prom
+  kepler:
+    enabled: true
+clusterEvents:
+  enabled: true
+podLogs:
+  enabled: true
+applicationObservability:
+  enabled: true
+  receivers:
+    otlp:
+      grpc:
+        enabled: true
+        port: 4317
+      http:
+        enabled: true
+        port: 4318
+    zipkin:
+      enabled: true
+      port: 9411
+alloy-metrics:
+  enabled: true
+  alloy:
+    extraEnv:
+      - name: GCLOUD_RW_API_KEY
+        valueFrom:
+          secretKeyRef:
+            name: alloy-metrics-remote-cfg-grafana-k8s-monitoring
+            key: password
+      - name: CLUSTER_NAME
+        value: minikube
+      - name: NAMESPACE
+        valueFrom:
+          fieldRef:
+            fieldPath: metadata.namespace
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            fieldPath: metadata.name
+      - name: GCLOUD_FM_COLLECTOR_ID
+        value: grafana-k8s-monitoring-$(CLUSTER_NAME)-$(NAMESPACE)-$(POD_NAME)
+  remoteConfig:
+    enabled: true
+    url: https://fleet-management-prod-028.grafana.net
+    auth:
+      type: basic
+      username: "1512000"
+      password: glc_eyJvIjoiMTY1NjI1MyIsIm4iOiJzdGFjay0xNTEyMDAwLWludGVncmF0aW9uLW1pbmljdWJlLXRva2VuLW1pbmljdWJlLXRva2VuIiwiayI6IllYMDA5VVhySDhaV2h6MTBaMjQ2dng5ciIsIm0iOnsiciI6InByb2QtdXMtZWFzdC0zIn19
+alloy-singleton:
+  enabled: true
+  alloy:
+    extraEnv:
+      - name: GCLOUD_RW_API_KEY
+        valueFrom:
+          secretKeyRef:
+            name: alloy-singleton-remote-cfg-grafana-k8s-monitoring
+            key: password
+      - name: CLUSTER_NAME
+        value: minikube
+      - name: NAMESPACE
+        valueFrom:
+          fieldRef:
+            fieldPath: metadata.namespace
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            fieldPath: metadata.name
+      - name: GCLOUD_FM_COLLECTOR_ID
+        value: grafana-k8s-monitoring-$(CLUSTER_NAME)-$(NAMESPACE)-$(POD_NAME)
+  remoteConfig:
+    enabled: true
+    url: https://fleet-management-prod-028.grafana.net
+    auth:
+      type: basic
+      username: "1512000"
+      password: glc_eyJvIjoiMTY1NjI1MyIsIm4iOiJzdGFjay0xNTEyMDAwLWludGVncmF0aW9uLW1pbmljdWJlLXRva2VuLW1pbmljdWJlLXRva2VuIiwiayI6IllYMDA5VVhySDhaV2h6MTBaMjQ2dng5ciIsIm0iOnsiciI6InByb2QtdXMtZWFzdC0zIn19
+alloy-logs:
+  enabled: true
+  alloy:
+    extraEnv:
+      - name: GCLOUD_RW_API_KEY
+        valueFrom:
+          secretKeyRef:
+            name: alloy-logs-remote-cfg-grafana-k8s-monitoring
+            key: password
+      - name: CLUSTER_NAME
+        value: minikube
+      - name: NAMESPACE
+        valueFrom:
+          fieldRef:
+            fieldPath: metadata.namespace
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            fieldPath: metadata.name
+      - name: NODE_NAME
+        valueFrom:
+          fieldRef:
+            fieldPath: spec.nodeName
+      - name: GCLOUD_FM_COLLECTOR_ID
+        value: grafana-k8s-monitoring-$(CLUSTER_NAME)-$(NAMESPACE)-alloy-logs-$(NODE_NAME)
+  remoteConfig:
+    enabled: true
+    url: https://fleet-management-prod-028.grafana.net
+    auth:
+      type: basic
+      username: "1512000"
+      password: glc_eyJvIjoiMTY1NjI1MyIsIm4iOiJzdGFjay0xNTEyMDAwLWludGVncmF0aW9uLW1pbmljdWJlLXRva2VuLW1pbmljdWJlLXRva2VuIiwiayI6IllYMDA5VVhySDhaV2h6MTBaMjQ2dng5ciIsIm0iOnsiciI6InByb2QtdXMtZWFzdC0zIn19
+alloy-receiver:
+  enabled: true
+  alloy:
+    extraPorts:
+      - name: otlp-grpc
+        port: 4317
+        targetPort: 4317
+        protocol: TCP
+      - name: otlp-http
+        port: 4318
+        targetPort: 4318
+        protocol: TCP
+      - name: zipkin
+        port: 9411
+        targetPort: 9411
+        protocol: TCP
+    extraEnv:
+      - name: GCLOUD_RW_API_KEY
+        valueFrom:
+          secretKeyRef:
+            name: alloy-receiver-remote-cfg-grafana-k8s-monitoring
+            key: password
+      - name: CLUSTER_NAME
+        value: minikube
+      - name: NAMESPACE
+        valueFrom:
+          fieldRef:
+            fieldPath: metadata.namespace
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            fieldPath: metadata.name
+      - name: NODE_NAME
+        valueFrom:
+          fieldRef:
+            fieldPath: spec.nodeName
+      - name: GCLOUD_FM_COLLECTOR_ID
+        value: grafana-k8s-monitoring-$(CLUSTER_NAME)-$(NAMESPACE)-alloy-receiver-$(NODE_NAME)
+  remoteConfig:
+    enabled: true
+    url: https://fleet-management-prod-028.grafana.net
+    auth:
+      type: basic
+      username: "1512000"
+      password: glc_eyJvIjoiMTY1NjI1MyIsIm4iOiJzdGFjay0xNTEyMDAwLWludGVncmF0aW9uLW1pbmljdWJlLXRva2VuLW1pbmljdWJlLXRva2VuIiwiayI6IllYMDA5VVhySDhaV2h6MTBaMjQ2dng5ciIsIm0iOnsiciI6InByb2QtdXMtZWFzdC0zIn19
